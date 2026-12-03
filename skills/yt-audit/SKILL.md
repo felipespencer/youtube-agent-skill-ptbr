@@ -1,48 +1,48 @@
 ---
 name: yt-audit
 description: >-
-  Audit a YouTube channel end to end - packaging, consistency, the first
-  fifteen seconds, and what to fix first. Use for "audit my channel", "why
-  isn't my channel growing", "review my videos", or a pasted channel URL.
+  Faz uma auditoria completa de um canal do YouTube: embalagem, constância,
+  os primeiros quinze segundos e o que consertar primeiro. Use para "audita
+  meu canal", "por que meu canal não cresce", "revisa meus vídeos", ou um
+  link de canal colado. Also for "audit my channel", "why isn't my channel
+  growing".
 ---
 
 # yt-audit
 
-An audit that lists twenty problems is a way of avoiding the one that matters. This ends in ONE fix.
+Auditoria que lista vinte problemas é um jeito de fugir do que importa. Esta termina em UM conserto.
 
-## Before you write
+## Antes de escrever
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+1. Leia `~/.claude/youtube/voice.md` se existir. É o perfil de voz da pessoa: como ela fala na
+   câmera, as palavras que nunca usa, com quem está falando, o que não vai afirmar. Se não existir,
+   peça **três vídeos dela**, leia ou transcreva, deduza a voz e escreva o arquivo.
+2. Nunca invente número, resultado ou fonte. Se um número deixaria mais forte e você não tem,
+   pergunte ou escreva sem ele.
 
-## What to look at, in this order
+## O que olhar, nesta ordem
 
-1. **The last ten titles, as a set.** Read them as a list, the way the channel page shows them. Do
-   they promise different things? Run them through `../yt-package/title.py`. A channel where every
-   title is the same shape has a format problem, not a title problem.
-2. **The thumbnails, at feed size.** Shrink them. What survives? If three of them are unreadable at
-   that size, that is the fix and nothing else matters yet.
-3. **The first fifteen seconds of the three most recent.** Transcribe them and score with
-   `../yt-script/hookscore.py`. This is where most channels lose.
-4. **Upload rhythm.** Not frequency - CONSISTENCY. Six videos in one week and then nothing for a
-   month is worse than one a fortnight forever.
-5. **The retention shape**, if they can export it. `/yt-retention`.
+1. **Os últimos dez títulos, juntos.** Leia como lista, do jeito que a página do canal mostra.
+   Prometem coisas diferentes? Passe pelo `../yt-package/title.py`. Canal em que todo título tem a
+   mesma forma tem problema de formato, não de título.
+2. **As thumbs, no tamanho do feed.** Diminua. O que sobrevive? Se três estão ilegíveis nesse
+   tamanho, esse é o conserto e o resto ainda não importa.
+3. **Os primeiros quinze segundos dos três mais recentes.** Transcreva e dê nota com o
+   `../yt-script/hookscore.py`. É aqui que a maioria dos canais perde.
+4. **Ritmo de publicação.** Não frequência: CONSTÂNCIA. Seis vídeos numa semana e depois nada por
+   um mês é pior que um a cada quinze dias pra sempre.
+5. **A forma da retenção**, se der pra exportar. `/yt-retention`.
 
-## What to hand back
+## O que entregar
 
-- The single biggest fix, named, with what to do this week.
-- Three things that are already working, so they do not break them. Be specific; "your energy is
-  good" is not an observation.
-- What NOT to do yet, and why.
+- O maior conserto, com nome, e o que fazer esta semana.
+- Três coisas que já funcionam, pra não estragar. Seja específico: "sua energia é boa" não é
+  observação.
+- O que NÃO fazer ainda, e por quê.
 
-Never open an audit with praise you do not mean, and never end one with a list of twenty things.
+Nunca abra uma auditoria com elogio que você não sente, e nunca feche com uma lista de vinte coisas.
 
-## The gate
+## A trava
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+Nada aqui publica. A skill escreve e você publica. Toda resposta termina num bloco pra copiar, e a
+última linha de toda rodada é a pergunta: **manda ou muda?**

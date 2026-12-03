@@ -1,39 +1,42 @@
 ---
 name: yt-chapters
 description: >-
-  Write YouTube chapters from a transcript, validated against YouTube's own
-  rules so they actually render. Use for "add chapters", "timestamps",
-  "break this video into sections".
+  Escreve os capítulos de um vídeo do YouTube a partir da transcrição,
+  conferidos contra as regras do próprio YouTube pra aparecerem de verdade.
+  Use para "põe capítulos", "minutagem", "divide esse vídeo em partes". Also
+  for "add chapters", "timestamps".
 ---
 
 # yt-chapters
 
 ```bash
-python3 chapters.py transcript.srt --target 8
+python chapters.py transcricao.srt --target 8
 ```
 
-## The rules, which are not optional
+(No Mac e no Linux pode ser `python3`.) Entende português e inglês.
 
-A chapter list that breaks any of these silently does not become chapters at all - the block just
-sits in the description doing nothing:
+## As regras, que não são opcionais
 
-- The first entry must be **00:00**.
-- There must be **at least three**.
-- Each must be **at least 10 seconds** long.
+Uma lista de capítulos que quebra qualquer uma delas não vira capítulo nenhum: o bloco fica parado
+na descrição sem fazer nada.
 
-The tool checks all three and tells you when a list is invalid rather than letting you paste it.
+- O primeiro item tem que ser **00:00**.
+- Tem que ter **pelo menos três**.
+- Cada um tem **pelo menos 10 segundos**.
 
-## Retitle every line
+A ferramenta confere as três e avisa quando a lista é inválida, em vez de deixar você colar.
 
-`chapters.py` finds the BOUNDARIES well - it scores the pauses you actually took by how much the
-vocabulary shifts across them. The titles it emits are the topic words, and they are a draft. A
-chapter called "Thumbnails Titles Packaging" is a placeholder. Rewrite each one as the promise of
-that section, in the user's voice, three to five words.
+## Renomeie todas as linhas
 
-Chapters are also a retention diagnostic: if a section cannot be named in five words, it is two
-sections or it is filler.
+O `chapters.py` acha bem as DIVISÕES: pesa as pausas que você fez de verdade pelo quanto o
+vocabulário muda de um lado pro outro. Os títulos que ele solta são as palavras do assunto, e são
+rascunho. Um capítulo chamado "Thumbs Títulos Embalagem" é marcador de lugar. Reescreva cada um como
+a promessa daquela parte, na voz da pessoa, em três a cinco palavras.
 
-## The gate
+Capítulo também diagnostica retenção: se uma parte não cabe num nome de cinco palavras, ou são duas
+partes ou é enchimento.
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+## A trava
+
+Nada aqui publica. A skill escreve e você publica. Toda resposta termina num bloco pra copiar, e a
+última linha de toda rodada é a pergunta: **manda ou muda?**

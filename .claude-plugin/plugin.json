@@ -1,10 +1,25 @@
 {
-  "name": "youtube-agent",
-  "description": "Eleven Claude skills that run a YouTube channel: scripts off 21 hook formulas with a scored hook, title and thumbnail linted as one pairing, an edit decision list from your transcript, a retention reader that finds the exact moments people leave, a Shorts cutter, chapters, search, comments, the weekly plan, a channel audit, and a virality engine that ranks your niche by outlier multiple rather than by channel size.",
-  "version": "1.0.0",
-  "author": { "name": "Jake Schincariol", "url": "https://opusjake.ai" },
-  "homepage": "https://github.com/Jakeschincariol/youtube-agent-skill",
-  "repository": "https://github.com/Jakeschincariol/youtube-agent-skill",
+  "name": "youtube-agent-ptbr",
+  "description": "Onze skills do Claude para cuidar de um canal do YouTube, em português: roteiro com 21 fórmulas de gancho e nota, título e thumb conferidos como par, lista de cortes a partir da transcrição, leitura da retenção, cortes de Shorts, capítulos, busca, comentários, plano da semana, auditoria do canal e o motor de virais. Adaptação para pt-BR do youtube-agent-skill de Jake Schincariol.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Felipe Spencer",
+    "url": "https://github.com/felipespencer"
+  },
+  "homepage": "https://github.com/felipespencer/youtube-agent-skill-ptbr",
+  "repository": "https://github.com/felipespencer/youtube-agent-skill-ptbr",
   "license": "MIT",
-  "keywords": ["youtube", "shorts", "retention", "thumbnails", "titles", "content", "video", "seo"]
+  "keywords": [
+    "youtube",
+    "shorts",
+    "retention",
+    "thumbnails",
+    "titles",
+    "content",
+    "video",
+    "seo",
+    "portugues",
+    "pt-br",
+    "brasil"
+  ]
 }

@@ -1,33 +1,35 @@
 # voice.md
 
-Copy this to `~/.claude/youtube/voice.md` and fill it in. Every skill in this pack reads it. Ten
-minutes here is worth more than any prompt you will ever write, because on YouTube you have to say
-the words out loud and a script in the wrong voice is unreadable on camera.
+Copie isto para `~/.claude/youtube/voice.md` e preencha. Toda skill do pacote lê este arquivo. Dez
+minutos aqui valem mais que qualquer prompt que você vá escrever, porque no YouTube você tem que
+falar as palavras em voz alta, e roteiro na voz errada não se lê na câmera.
 
-## Who I am talking to
+Atalho: mande três vídeos seus pro Claude e diga "escreve meu voice.md a partir desses".
 
-One person. Name them properly - not "creators", but "someone with under a thousand subs who has
-made nine videos and cannot work out why none of them break 400 views".
+## Com quem eu falo
 
-## How I actually talk
+Uma pessoa. Descreva direito: não "criadores", mas "alguém com menos de mil inscritos que já fez
+nove vídeos e não entende por que nenhum passa de 400 visualizações".
 
-Paste the transcript of your best-performing video here, or three of them. Not what you wish you
-sounded like.
+## Como eu falo de verdade
 
-## Words I never use
+Cole aqui a transcrição do seu vídeo que foi melhor, ou de três. Não o jeito que você queria soar.
 
-The ones that are not mine. Be specific: "unlock", "game-changer", "dive in", "let's get into it".
+## Palavras que eu nunca uso
 
-## Words I do use
+As que não são suas. Seja específico: "desbloquear", "virar a chave", "bora mergulhar", "sem mais
+delongas", "fala, galera".
 
-Your tics. The phrases that are yours. Keep them.
+## Palavras que eu uso
 
-## What I will not claim
+Seus cacoetes. As expressões que são suas. Mantenha.
 
-Numbers I cannot show, results that are not mine, tools I have not used. Write them down so the
-skills refuse them for you instead of you catching it in the edit.
+## O que eu não vou afirmar
 
-## My format
+Números que você não pode mostrar, resultados que não são seus, ferramentas que você não usou.
+Escreva aqui pra as skills recusarem por você, em vez de você pegar na edição.
 
-Length, how a video opens, whether there is an intro, whether you swear, whether you appear on
-camera, what the desk looks like.
+## Meu formato
+
+Duração, como o vídeo abre, se tem vinheta, se fala palavrão, se aparece na câmera, como é o
+cenário, em que língua grava.

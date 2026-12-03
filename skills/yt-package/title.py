@@ -1,79 +1,98 @@
 #!/usr/bin/env python3
-"""title.py - lint a YouTube title and thumbnail pairing before you publish it.
+"""title.py - confere título e thumbnail de um vídeo como um par, antes de publicar.
 
-    python3 title.py --title "..." --thumb "AI RAN IT"
-    python3 title.py titles.txt            # one per line, ranked
-    python3 title.py --title "..." --json
+    python title.py --title "..." --thumb "A IA FEZ"
+    python title.py titulos.txt            # um por linha, em ordem
+    python title.py --title "..." --json
 
-The pairing is the unit, not the title. A title that repeats the thumbnail text wastes half the
-click surface, and that is the single most common mistake this checks for.
+A unidade é o par, não o título. Título que repete o texto da thumb desperdiça metade da área de
+clique, e esse é o erro mais comum que isso pega.
 
-Length: YouTube truncates around 60 characters on desktop search and around 40 on a mobile home
-feed. Both limits are reported because they are different failures - a desktop truncation loses the
-tail, a mobile one can lose the subject.
+Tamanho: o YouTube corta perto de 60 caracteres na busca do computador e perto de 40 no feed do
+celular. Os dois aparecem porque são falhas diferentes: no computador some o fim, no celular pode
+sumir o assunto. Entende português e inglês.
 """
 import json, re, sys, os
 
 DESKTOP, MOBILE, HARD = 60, 40, 100
-VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","best","powerful",
-         "secret","revolutionary","mindblowing","epic","perfect","complete","everything"}
-STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","your","you","my","i",
-        "this","that","it","how","what","why"}
+VAGUE = {
+    # en
+    "amazing", "incredible", "insane", "crazy", "huge", "massive", "ultimate", "best", "powerful",
+    "secret", "revolutionary", "mindblowing", "epic", "perfect", "complete", "everything",
+    # pt
+    "incrível", "incríveis", "insano", "insana", "absurdo", "absurda", "surreal", "bizarro",
+    "enorme", "gigante", "definitivo", "definitiva", "melhor", "poderoso", "poderosa", "segredo",
+    "revolucionário", "revolucionária", "épico", "épica", "perfeito", "perfeita", "completo",
+    "completa", "tudo", "sensacional", "inacreditável", "brabo", "braba", "top", "monstro",
+}
+STOP = {
+    # en
+    "the", "a", "an", "of", "for", "to", "in", "on", "and", "or", "is", "are", "with", "your",
+    "you", "my", "i", "this", "that", "it", "how", "what", "why",
+    # pt
+    "o", "os", "as", "um", "uma", "uns", "umas", "de", "do", "da", "dos", "das", "para", "pra",
+    "em", "no", "na", "nos", "nas", "e", "ou", "é", "com", "seu", "sua", "seus", "suas", "você",
+    "vc", "meu", "minha", "eu", "esse", "essa", "isso", "este", "esta", "isto", "como", "que",
+    "por", "porque", "qual", "se", "ao", "à", "aos", "às", "num", "numa",
+}
 
-def words(t): return re.findall(r"[a-z0-9']+", t.lower())
+def words(t): return re.findall(r"[\w']+", t.lower())
 
 def check(title, thumb=None):
     t = title.strip()
     n = len(t)
     issues, good = [], []
-    if n > HARD: issues.append(("length", f"{n} characters - YouTube's hard limit is {HARD}"))
-    elif n > DESKTOP: issues.append(("length", f"{n} characters - desktop search cuts near {DESKTOP}"))
-    else: good.append(f"{n} characters, inside the {DESKTOP}-character desktop cut")
+    if n > HARD: issues.append(("tamanho", f"{n} caracteres - o limite do YouTube é {HARD}"))
+    elif n > DESKTOP: issues.append(("tamanho", f"{n} caracteres - a busca no computador corta perto de {DESKTOP}"))
+    else: good.append(f"{n} caracteres, dentro do corte de {DESKTOP} do computador")
     if n > MOBILE:
         head = t[:MOBILE].rsplit(" ", 1)[0]
-        issues.append(("mobile", f'a mobile feed shows about "{head}..." - check the subject survives'))
+        issues.append(("celular", f'no feed do celular aparece mais ou menos "{head}..." - confira se o assunto sobrevive'))
     caps = [w for w in t.split() if len(w) > 2 and w.isupper()]
-    if len(caps) > 2: issues.append(("shouting", f"{len(caps)} all-caps words - two is the ceiling before it reads as spam"))
-    elif caps: good.append(f"{len(caps)} all-caps word for emphasis")
+    if len(caps) > 2: issues.append(("gritando", f"{len(caps)} palavras em maiúscula - duas é o teto antes de parecer spam"))
+    elif caps: good.append(f"{len(caps)} palavra em maiúscula pra dar ênfase")
     v = [w for w in words(t) if w in VAGUE]
-    if v: issues.append(("vague", f"{', '.join(sorted(set(v)))} - swap for a number, a name or a date"))
+    if v: issues.append(("vago", f"{', '.join(sorted(set(v)))} - troque por um número, um nome ou uma data"))
     nums = re.findall(r"\d[\d,.]*%?", t)
-    if nums: good.append(f"carries a concrete figure ({', '.join(nums[:3])})")
-    else: issues.append(("no-number", "no number, date or name - the most reliable single fix"))
-    if t.endswith("?"): good.append("open question in the title")
+    if nums: good.append(f"tem um número concreto ({', '.join(nums[:3])})")
+    else: issues.append(("sem-número", "sem número, data ou nome - a correção que mais funciona sozinha"))
+    if t.endswith("?"): good.append("pergunta aberta no título")
     front = [w for w in words(t)[:3] if w not in STOP]
-    if not front: issues.append(("front-load", "the first three words are all filler - move the subject forward"))
+    if not front: issues.append(("começo", "as três primeiras palavras são enchimento - traga o assunto pra frente"))
     if thumb:
         tw, hw = set(words(t)) - STOP, set(words(thumb)) - STOP
         shared = tw & hw
         if shared:
-            issues.append(("duplicate", f"thumbnail repeats the title on {', '.join(sorted(shared))} - "
-                                        "the thumbnail should say what the title does not"))
+            issues.append(("repetido", f"a thumb repete o título em {', '.join(sorted(shared))} - "
+                                       "a thumb tem que dizer o que o título não diz"))
         else:
-            good.append("thumbnail and title carry different words")
+            good.append("thumb e título usam palavras diferentes")
         if len(words(thumb)) > 4:
-            issues.append(("thumb-length", f"{len(words(thumb))} words on the thumbnail - three is the ceiling at feed size"))
+            issues.append(("thumb-longa", f"{len(words(thumb))} palavras na thumb - três é o teto no tamanho do feed"))
     score = max(0, min(100, 100 - 14 * len(issues) + 4 * len(good)))
     return {"title": t, "chars": n, "score": score, "issues": issues, "good": good}
 
 def show(r):
     print(f'\n  "{r["title"]}"')
-    print(f"  {r['chars']} chars   score {r['score']}/100")
+    print(f"  {r['chars']} caracteres   nota {r['score']}/100")
     for k, m in r["issues"]: print(f"    x  {k:<12} {m}")
     for m in r["good"]:      print(f"    ok              {m}")
 
 def main():
+    for st in (sys.stdout, sys.stderr):
+        try: st.reconfigure(encoding="utf-8")
+        except Exception: pass
     a = sys.argv[1:]
     as_json = "--json" in a; a = [x for x in a if x != "--json"]
     thumb = a[a.index("--thumb") + 1] if "--thumb" in a else None
     if "--title" in a:
         rows = [check(a[a.index("--title") + 1], thumb)]
     elif a and os.path.exists(a[0]):
-        rows = [check(l, thumb) for l in open(a[0]).read().splitlines() if l.strip()]
+        rows = [check(l, thumb) for l in open(a[0], encoding="utf-8").read().splitlines() if l.strip()]
     else:
         print(__doc__); sys.exit(1)
     rows.sort(key=lambda r: -r["score"])
-    if as_json: print(json.dumps(rows, indent=1)); return
+    if as_json: print(json.dumps(rows, indent=1, ensure_ascii=False)); return
     for r in rows: show(r)
     print()
 

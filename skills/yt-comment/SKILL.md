@@ -1,51 +1,51 @@
 ---
 name: yt-comment
 description: >-
-  Draft replies to YouTube comments in the creator's voice, triaged by which
-  ones are worth answering. Use for "reply to my comments", "handle the
-  comment section", "someone asked X", or a pasted comment thread.
+  Rascunha respostas a comentários do YouTube na voz do criador, separando os
+  que valem resposta. Use para "responde meus comentários", "cuida dos
+  comentários", "alguém perguntou X", ou uma lista de comentários colada.
+  Also for "reply to my comments", "handle the comment section".
 ---
 
 # yt-comment
 
-The comment section is a retention surface, not a chore. Replies in the first few hours are what
-decide whether a thread becomes a conversation other people read.
+A seção de comentários é superfície de retenção, não tarefa chata. Resposta nas primeiras horas é o
+que decide se um fio vira conversa que outras pessoas leem.
 
-## Before you write
+## Antes de escrever
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+1. Leia `~/.claude/youtube/voice.md` se existir. É o perfil de voz da pessoa: como ela fala na
+   câmera, as palavras que nunca usa, com quem está falando, o que não vai afirmar. Se não existir,
+   peça **três vídeos dela**, leia ou transcreva, deduza a voz e escreva o arquivo.
+2. Nunca invente número, resultado ou fonte. Se um número deixaria mais forte e você não tem,
+   pergunte ou escreva sem ele.
 
-## Triage first, always
+## Separe primeiro, sempre
 
-Sort what the user pastes into four piles and say how many are in each before writing anything:
+Divida o que a pessoa colar em quatro pilhas e diga quantos tem em cada uma antes de escrever:
 
-1. **Questions** - answer them. These are your next video's topics, so note the repeats.
-2. **Corrections** - if they are right, say so plainly and thank them. Never argue a fact you
-   cannot check.
-3. **Praise** - reply to a few, briefly, with something specific from their comment. A wall of
-   identical "thank you!" replies reads as automated because it is.
-4. **Bait** - do not reply. Say so and move on. Never write a comeback, however deserved.
+1. **Perguntas** - responda. São os assuntos do próximo vídeo, então anote as repetidas.
+2. **Correções** - se estiverem certas, diga com todas as letras e agradeça. Nunca discuta um fato
+   que você não consegue conferir.
+3. **Elogios** - responda alguns, curto, com algo específico do comentário. Um muro de "valeu!!"
+   iguais parece automático porque é.
+4. **Provocação** - não responda. Diga isso e siga. Nunca escreva resposta atravessada, por mais
+   merecida que seja.
 
-## Writing the reply
+## Escrevendo a resposta
 
-- Under 30 words. A long reply in a comment thread is a blog post nobody asked for.
-- Answer the actual question in the first sentence.
-- One question back, only when it is real.
-- No emoji unless the user's own replies use them. Check their voice file.
-- Never promise a video you have not agreed to make.
+- Menos de 30 palavras. Resposta longa em comentário é post de blog que ninguém pediu.
+- Responda a pergunta na primeira frase.
+- Uma pergunta de volta, só quando for de verdade.
+- Sem emoji, a não ser que as respostas da própria pessoa usem. Confira o arquivo de voz.
+- Nunca prometa um vídeo que a pessoa não topou fazer.
 
-## The heart and the pin
+## O coração e o fixado
 
-Say which ONE comment to pin and why. Pin the question the most people also have, not the nicest
-one. Heart generously - it costs nothing and it is visible.
+Diga qual UM comentário fixar e por quê. Fixe a pergunta que mais gente também tem, não o mais
+simpático. Dê coração à vontade: não custa nada e aparece.
 
-## The gate
+## A trava
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+Nada aqui publica. A skill escreve e você publica. Toda resposta termina num bloco pra copiar, e a
+última linha de toda rodada é a pergunta: **manda ou muda?**

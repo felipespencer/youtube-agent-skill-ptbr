@@ -1,49 +1,50 @@
 ---
 name: yt-package
 description: >-
-  Write and lint the title and thumbnail for a YouTube video as one pairing,
-  checking truncation, duplication and vagueness before publish. Use for
-  "title ideas", "what should I call this", "thumbnail text", "my CTR is
-  bad", packaging, or any request to rename or repackage an existing video.
+  Escreve e confere título e thumbnail de um vídeo de YouTube como um par,
+  checando corte de tamanho, repetição e palavra vaga antes de publicar. Use
+  para "ideias de título", "como eu chamo esse vídeo", "texto da thumb", "meu
+  CTR tá ruim", embalagem, ou para renomear um vídeo que já existe. Also for
+  "title ideas", "thumbnail text", "my CTR is bad".
 ---
 
 # yt-package
 
-The title and the thumbnail are ONE unit. Writing them separately is why most packaging fails: the
-thumbnail repeats the title, and half the click surface says the same thing twice.
+Título e thumbnail são UMA peça. Escrever separado é o motivo de a maioria das embalagens falhar: a
+thumb repete o título, e metade da área de clique diz a mesma coisa duas vezes.
 
 ```bash
-python3 title.py --title "..." --thumb "AI RAN IT"
-python3 title.py titles.txt            # one per line, ranked
+python title.py --title "..." --thumb "A IA FEZ"
+python title.py titulos.txt            # um por linha, em ordem
 ```
 
-## Before you write
+(No Mac e no Linux pode ser `python3`.) Entende português e inglês.
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+## Antes de escrever
 
-## Rules the tool enforces, and why
+1. Leia `~/.claude/youtube/voice.md` se existir. É o perfil de voz da pessoa: como ela fala na
+   câmera, as palavras que nunca usa, com quem está falando, o que não vai afirmar. Se não existir,
+   peça **três vídeos dela**, leia ou transcreva, deduza a voz e escreva o arquivo.
+2. Nunca invente número, resultado ou fonte. Se um número deixaria mais forte e você não tem,
+   pergunte ou escreva sem ele.
 
-- **60 characters** is where desktop search truncates, **40** is a mobile home feed. Both are
-  reported because they fail differently: a desktop cut loses the tail, a mobile cut can lose the
-  subject.
-- **The thumbnail must not repeat the title.** Different words, same promise.
-- **Three words maximum on the thumbnail.** At feed size a fourth word is a grey smear.
-- **A number, a name or a date** beats every adjective available to you.
-- **Two all-caps words is the ceiling** before a title reads as spam.
+## Regras que a ferramenta cobra, e por quê
 
-## Write ten, keep two
+- **60 caracteres** é onde a busca no computador corta, **40** é o feed do celular. As duas
+  aparecem porque falham diferente: no computador some o fim, no celular pode sumir o assunto.
+- **A thumb não repete o título.** Palavras diferentes, mesma promessa.
+- **No máximo três palavras na thumb.** No tamanho do feed a quarta vira borrão.
+- **Um número, um nome ou uma data** ganha de qualquer adjetivo. "Insano", "absurdo" e "incrível"
+  não dizem nada.
+- **Duas palavras em maiúscula é o teto** antes de parecer spam.
 
-Generate ten titles, run them all through `title.py`, show the user the top three with their scores
-and the specific issue on each. For the winner, write the thumbnail brief: the expression, the
-framing, the three words, and what the background has to do to hold contrast at feed size.
+## Escreva dez, fique com dois
 
-## The gate
+Gere dez títulos, passe todos pelo `title.py` e mostre os três melhores com a nota e o problema de
+cada um. Para o vencedor, escreva o briefing da thumb: a expressão, o enquadramento, as três
+palavras e o que o fundo precisa fazer pra manter contraste no tamanho do feed.
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+## A trava
+
+Nada aqui publica. A skill escreve e você publica. Toda resposta termina num bloco pra copiar, e a
+última linha de toda rodada é a pergunta: **manda ou muda?**

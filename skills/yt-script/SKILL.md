@@ -1,58 +1,62 @@
 ---
 name: yt-script
 description: >-
-  Write a YouTube video script from a raw idea - hook options off 21
-  formulas, scored, then the full spoken script with the retention beats
-  marked. Use whenever the user wants a video script, a hook, an opening
-  line, "what should I say", "write my next video", or is about to record
-  and does not have the first fifteen seconds yet.
+  Escreve o roteiro de um vídeo de YouTube a partir de uma ideia crua: opções
+  de gancho tiradas de 21 fórmulas, com nota, e depois o roteiro falado com os
+  pontos de retenção marcados. Use sempre que pedirem roteiro, gancho, frase de
+  abertura, "o que eu falo", "escreve meu próximo vídeo", ou quando a pessoa
+  vai gravar e ainda não tem os primeiros 15 segundos. Also for "write my
+  next video", "script", "hook", "opening line".
 ---
 
 # yt-script
 
-One idea into a script somebody finishes.
+Uma ideia vira um roteiro que alguém assiste até o fim.
 
-Two tools live in this folder and both actually run. Use them. Do not eyeball the hook.
+Duas ferramentas moram nesta pasta e as duas rodam de verdade. Use. Não dê nota no olho.
 
 ```bash
-python3 hookscore.py hooks.txt              # rank your hook options
-python3 hookscore.py --hook "one line"      # score a single one
+python hookscore.py ganchos.txt              # ordena suas opções de gancho
+python hookscore.py --hook "uma frase"       # nota de um só
 ```
 
-## Before you write
+(No Mac e no Linux pode ser `python3`.) O avaliador entende português e inglês.
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+## Antes de escrever
 
-## The shape
+1. Leia `~/.claude/youtube/voice.md` se existir. É o perfil de voz da pessoa: como ela fala na
+   câmera, as palavras que nunca usa, com quem está falando, o que não vai afirmar. Se não existir,
+   peça **três vídeos dela**, leia ou transcreva, deduza a voz e escreva o arquivo. Roteiro na voz
+   errada é pior que nenhum, porque ela vai ter que ler em voz alta.
+2. Nunca invente número, resultado ou fonte. Se um número deixaria mais forte e você não tem,
+   pergunte ou escreva a frase sem ele.
+3. Escreva na língua em que a pessoa grava. Não traduza expressão de gringo ao pé da letra.
 
-**The first 15 seconds is the whole job.** It does three things or the video leaks: confirm the
-click the title promised, open a question the viewer cannot close, and prove the payoff exists.
+## A forma
 
-1. **Hook.** Write FIVE against [the 21 formulas](hooks.json), run them through `hookscore.py`,
-   keep the top two, and show the user both with their scores. Never hand over one hook.
-2. **The turn** (0:15-0:45). Say what the video is going to do, in one sentence, and start doing it.
-   No channel intro, no "before we get started", no subscribe pitch. Those are the single most
-   common cause of the 0:30 cliff.
-3. **The body.** One idea per beat. Mark each beat with what is ON SCREEN, not just what is said -
-   a talking head with nothing to look at is a podcast.
-4. **The payoff.** Deliver the thing the hook promised, explicitly, and say that you are delivering
-   it: "that is the prompt, it is in the description".
-5. **The close.** One ask. Not three.
+**Os primeiros 15 segundos são o trabalho inteiro.** Eles fazem três coisas ou o vídeo vaza:
+confirmam o clique que o título prometeu, abrem uma pergunta que o espectador não fecha sozinho e
+provam que a resposta existe.
 
-## What to hand back
+1. **Gancho.** Escreva CINCO a partir das [21 fórmulas](hooks.json), passe pelo `hookscore.py`,
+   fique com os dois melhores e mostre os dois com a nota. Nunca entregue um gancho só.
+2. **A virada** (0:15 a 0:45). Diga em uma frase o que o vídeo vai fazer e comece a fazer. Sem
+   vinheta, sem "antes de começar", sem pedir inscrição. Essas são a causa mais comum da queda aos
+   0:30.
+3. **O corpo.** Uma ideia por bloco. Marque em cada bloco o que está NA TELA, não só o que é dito:
+   gente falando sem nada pra olhar é podcast.
+4. **A entrega.** Entregue o que o gancho prometeu, explicitamente, e diga que está entregando:
+   "esse é o prompt, tá na descrição".
+5. **O fechamento.** Um pedido. Não três.
 
-- the two best hooks with their scored panels
-- the script, beat by beat, with `[ON SCREEN: ...]` on every beat
-- the runtime estimate at 150 words per minute
-- one line naming which formula the winning hook used and why it fits this idea
+## O que entregar
 
-## The gate
+- os dois melhores ganchos com o painel de nota
+- o roteiro, bloco por bloco, com `[NA TELA: ...]` em todos
+- a duração estimada a 150 palavras por minuto
+- uma linha dizendo qual fórmula o gancho vencedor usou e por que ela serve pra essa ideia
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+## A trava
+
+Nada aqui publica. A skill escreve e você publica. Toda resposta termina num bloco pra copiar, e a
+última linha de toda rodada é a pergunta: **manda ou muda?**
